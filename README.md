@@ -48,8 +48,8 @@ npx playwright show-report
 
 ## Test Files
 
-| File | Description |
-|------|-------------|
+| File                    | Description                                                |
+| ----------------------- | ---------------------------------------------------------- |
 | `tests/example.spec.ts` | Sample tests covering page title assertions and navigation |
 
 ## Configuration
@@ -72,3 +72,15 @@ Key settings in `playwright.config.ts`:
 ## License
 
 MIT
+
+## Prompt used For creating readme files & other setup then pushing to github:
+
+{{URL}} Please attach the source code with this repository. Add all the folders except for the node_modules folder. Then add a .gitignore also in the node_modules folder. Commit the changes, create a README file, update the README file, and push the code into this.
+
+## Prompt used for creating folder structure of playwright concepts under tests folder :
+
+alt text Please create a folder structure for this and create an empty file which is git-keep, so that we will be keeping this folder also, even though it is empty.
+
+## Prompt used For code changes commit & code push to github:
+
+Commit all the code changes and then push to repository branch {branchname}.
