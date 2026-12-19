@@ -52,6 +52,23 @@ npx playwright show-report
 |------|-------------|
 | `tests/example.spec.ts` | Sample tests covering page title assertions and navigation |
 
+## Configuration
+
+Key settings in `playwright.config.ts`:
+
+- **Test directory**: `./tests`
+- **Parallel execution**: enabled (`fullyParallel: true`)
+- **Retries**: 2 on CI, 0 locally
+- **Reporter**: HTML
+- **Trace**: captured on first retry for debugging failed runs
+- **Browsers**: Chromium, Firefox, and WebKit
+
+## Troubleshooting
+
+- **Browser not found** — run `npx playwright install` to download browser binaries.
+- **Port conflicts** — ensure no other dev server is running on the configured port.
+- **Flaky tests** — inspect the HTML report and trace files generated under `test-results/`.
+
 ## License
 
 MIT
