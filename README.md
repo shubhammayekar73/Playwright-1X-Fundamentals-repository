@@ -36,8 +36,16 @@ npx playwright test --project=chromium
 npx playwright test --project=firefox
 npx playwright test --project=webkit
 
-# Run tests in headed mode
+# Run tests in headed mode to see UI execution in browser
 npx playwright test --headed
+ oR
+you can add 'headless:false' under 'use:{}' in 'playwright.config.ts' file.
+- Additionally You can also mention these as well under use:{} :- trace: 'on', 'headless : false', screenshot: 'on',  video: 'on'
+- Additionally, you can also mention   'testMatch: ['tests/**/*.spec.ts'],' below  "testDir: './tests'". Those ** means its a wildcard, it means that any folder with .spec file is considered as test
+- Additionally, you can also mention viewport settings under each project as     "use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } }, },"
+
+When we have more number of testcases then we run in headless
+
 ```
 
 ## Viewing Reports
@@ -51,6 +59,15 @@ npx playwright show-report
 | File                    | Description                                                |
 | ----------------------- | ---------------------------------------------------------- |
 | `tests/example.spec.ts` | Sample tests covering page title assertions and navigation |
+
+Created a 'Template.spec.ts' file in test folder, this file stores this repetitive code which could be reused again and again :
+
+import {test,expect} from '@playwright/test';
+test("Verify the First TC",async({page})=>{
+
+});
+
+---
 
 ## Configuration
 
@@ -68,6 +85,9 @@ Key settings in `playwright.config.ts`:
 - **Browser not found** — run `npx playwright install` to download browser binaries.
 - **Port conflicts** — ensure no other dev server is running on the configured port.
 - **Flaky tests** — inspect the HTML report and trace files generated under `test-results/`.
+- For debugging, use command in terminal as 'npx playwright test {url} --headed --debug'
+- For UI mode execution in non-browser window, use command in terminal as 'npx playwright --ui'
+- You can specifically mention headed and browser details : ' npx playwright test {filename} --headed --project=chromium '
 
 ## License
 
